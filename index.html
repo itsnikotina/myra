@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Myra</h1><span id="status" class="pill off">bot offline</span><button id="logout" hidden>Sair</button></header>
+
+<main id="login" hidden>
+  <p>Entre com o Discord para controlar o player.</p>
+  <button id="loginBtn" class="primary">Entrar com Discord</button>
+</main>
+<main id="denied" hidden><p>Esta conta não tem permissão. Peça pra liberar o seu ID do Discord.</p></main>
+
+<main id="app" hidden>
+  <section id="now">
+    <img id="cover" alt="" hidden>
+    <div class="meta">
+      <div id="title">Nada tocando</div>
+      <div id="artist"></div>
+      <div id="channel" class="muted"></div>
+    </div>
+  </section>
+  <div class="bar"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="dur">0:00</span></div>
+  <div class="controls">
+    <button id="toggle" class="primary" title="Tocar/Pausar">▶</button>
+    <button id="skip" title="Pular">⏭</button>
+    <button id="stop" title="Parar e limpar fila">⏹</button>
+    <button id="leave" title="Sair do canal de voz">🚪</button>
+    <label class="vol">🔊 <input id="volume" type="range" min="0" max="100" value="60"></label>
+  </div>
+  <div id="error" class="error" hidden></div>
+
+  <form id="searchForm"><input id="q" placeholder="Buscar música ou colar link do YouTube/Deezer" autocomplete="off"><button class="primary">Buscar</button></form>
+  <ul id="results" class="list"></ul>
+
+  <h2>Fila</h2>
+  <ul id="queue" class="list"></ul>
+</main>
+
+<footer>Myra · baseado em <a href="https://github.com/LyssnaHQ/lyssna-app" target="_blank" rel="noopener">Lyssna</a> (Arashii) · criado por itsnikotina</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
